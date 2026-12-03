@@ -1,0 +1,38 @@
+# Visual Studio / .NET build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+*.cache
+*.log
+TestResults/
+
+# Local secrets & environment-specific configs (DO NOT push to GitHub)
+**/appsettings.Development.json
+**/appsettings.Local.json
+.env
+.env.*
+
+# Báo cáo, tài liệu tham khảo & script thử nghiệm cục bộ (chỉ giữ trên máy, không đẩy lên GitHub)
+*.docx
+*.pdf
+*.xlsx
+BAO_CAO_TONG_HOP_LTCSDL.md
+BO_TEST_CASE_KIEM_THU_HE_THONG.md
+BaoCao_MinhChung/
+phase1_migration.sql
+test_trigger.sql
+verify_phase1_tc.sql
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*.docx
+~$*.xlsx
