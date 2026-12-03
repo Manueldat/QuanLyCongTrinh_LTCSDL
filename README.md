@@ -1,8 +1,8 @@
-# Hệ thống Quản lý Công trình (`QuanLyCongTrinh_LTCSDL`)
+# Hệ thống Quản lý Công trình 
 
 Đồ án môn học **Lập trình Cơ sở dữ liệu (LTCSDL)** xây dựng **Hệ thống Quản lý Công trình** theo kiến trúc 3 lớp tách biệt kết hợp RESTful API, giao diện Web App ASP.NET Core MVC và Cơ sở dữ liệu quan hệ **PostgreSQL**.
 
-Hệ thống hỗ trợ đầy đủ vòng đời quản lý doanh nghiệp xây dựng: **Phân quyền 3 không gian làm việc (`Admin` · `Manager` · `User`)**, quản lý **Phòng ban & Hồ sơ nhân sự chi tiết**, **Khởi tạo & Điều phối dự án**, **Gửi Email tự động qua SMTP**, **Trang Poster dự án cuộn dọc 5 khối**, **Nhật ký thi công (Trigger tự động hoàn thành 100%)**, **Phiếu yêu cầu & phê duyệt vật tư**, cùng **Nhật ký truy vết hệ thống (Audit Log)**.
+Hệ thống hỗ trợ đầy đủ vòng đời quản lý doanh nghiệp xây dựng: **Phân quyền 3 không gian làm việc (`Admin` · `Manager` · `User`)**, quản lý **Phòng ban & Hồ sơ nhân sự chi tiết**, **Khởi tạo & Điều phối dự án**,  **Nhật ký thi công (Trigger tự động hoàn thành 100%)**, **Phiếu yêu cầu & phê duyệt vật tư**, cùng **Nhật ký truy vết hệ thống (Audit Log)**.
 
 ---
 
@@ -19,9 +19,8 @@ Sau khi chạy script `QLCongTrinh.sql` trên PostgreSQL, bạn có thể đăng
 | **PhongVatTu** (`MaVaiTro = 3`) | `vattu01` | `123456` | `/DuAnCuaToi` | Chuyên viên Phòng Vật tư: vào `/VatTu` xem danh sách & chi tiết phiếu vật tư, thực hiện **Duyệt phiếu** hoặc **Từ chối phiếu** (`Chờ duyệt` → `Đã duyệt` / `Từ chối`). Không được tự lập/xóa phiếu hay ghi Nhật ký thi công. |
 | **User** (`MaVaiTro = 5`) | `ks_minh` | `User@123` | `/DuAnCuaToi` | Nhân viên / Kỹ sư mới (mật khẩu mã hóa `PBKDF2-SHA256`): mặc định chưa có dự án (hiển thị **Empty State**). Dùng `manager_hr` phân công `ks_minh` vào một dự án để test **Poster 5 khối**, ghi Nhật ký/Vật tư, chặn truy cập dự án không được gán và test **Thu hồi quyền tức thời**. |
 
-> **Lưu ý bảo mật mật khẩu:** Các tài khoản tạo mới qua hệ thống (`manager_hr`, `ks_minh`, và mọi tài khoản tạo từ Web/API) đều được băm bằng **`PBKDF2-SHA256` (100.000 vòng lặp, salt 16 byte ngẫu nhiên)**. Hệ thống đồng thời giữ tương thích ngược với mật khẩu mẫu `'123456'` của 4 tài khoản nền ban đầu.
 
----
+
 
 ## 2. Kiến trúc hệ thống & Luồng dữ liệu (Dataflow)
 
