@@ -87,8 +87,10 @@ PostgreSQL (11 bảng, 4 Index, CHECK/UNIQUE/FK, Trigger trg_nhat_ky_hoan_thanh,
 1. Mở **pgAdmin 4**, tạo database mới tên **`Project_QLCongTrinh_LTCSDL`**.
 2. Mở **Query Tool** trên database vừa tạo, dán và chạy toàn bộ nội dung file **`QLCongTrinh.sql`**.
 
-### Bước 2: Cấu hình chuỗi kết nối & SMTP (tùy chọn)
-Tạo (hoặc chỉnh sửa) file `ASP.NET/QuanLyCongTrinh/QLCT.API/appsettings.Development.json` *(file này đã được khai báo trong `.gitignore` để không bao giờ lộ mật khẩu lên GitHub)*:
+### Bước 2: Cấu hình chuỗi kết nối PostgreSQL & SMTP (bắt buộc khi tải từ GitHub)
+Vì lý do bảo mật trên GitHub Public, mật khẩu PostgreSQL thật không được đẩy kèm mã nguồn (`appsettings.json` chỉ chứa giá trị mẫu `YOUR_POSTGRES_PASSWORD`).
+
+Hãy **copy (hoặc đổi tên) file mẫu** `ASP.NET/QuanLyCongTrinh/QLCT.API/appsettings.Development.json.example` thành **`appsettings.Development.json`** *(file này đã nằm trong `.gitignore` nên không bị đẩy lên GitHub)* rồi thay `YOUR_POSTGRES_PASSWORD` bằng mật khẩu PostgreSQL trên máy bạn:
 
 ```json
 {
@@ -112,7 +114,7 @@ Tạo (hoặc chỉnh sửa) file `ASP.NET/QuanLyCongTrinh/QLCT.API/appsettings.
   }
 }
 ```
-> *Mẹo:* Nếu chỉ chạy test bình thường chưa cần gửi mail thật, bạn có thể bỏ qua mục `EmailSettings` (hệ thống vẫn tạo nhân sự/phân công thành công và ghi log vào `/Admin/LichSuEmail`). Để gửi vào Gmail thật, hãy tạo **Gmail App Password (16 ký tự)** và điền vào `SenderEmail` / `SenderPassword`.
+> *Mẹo:* Nếu chỉ chạy test bình thường chưa cần gửi mail thật, bạn có thể giữ nguyên mục `EmailSettings` (hệ thống vẫn tạo nhân sự/phân công thành công và ghi log vào `/Admin/LichSuEmail`). Để gửi vào Gmail thật, hãy tạo **Gmail App Password (16 ký tự)** và điền vào `SenderEmail` / `SenderPassword`.
 
 ### Bước 3: Khởi chạy ứng dụng
 - **Cách 1 — Visual Studio 2022:** Mở `ASP.NET/QuanLyCongTrinh/QuanLyCongTrinh.sln` → Chuột phải Solution chọn **Configure Startup Projects...** → chọn **Multiple startup projects** đặt **Start** cho cả `QLCT.API` và `QLCT.Web` → nhấn **F5**.
