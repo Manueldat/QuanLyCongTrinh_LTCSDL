@@ -42,15 +42,6 @@ builder.Services.AddScoped<VatTuBUS>();
 
 var app = builder.Build();
 
-// Cảnh báo ngay trên Console nếu chưa thay mật khẩu PostgreSQL mẫu
-if (string.IsNullOrWhiteSpace(defaultConn) ||
-    defaultConn.Contains("YOUR_POSTGRES_PASSWORD", StringComparison.OrdinalIgnoreCase))
-{
-    app.Logger.LogWarning(
-        "CẢNH BÁO CẤU HÌNH DB: ConnectionStrings:DefaultConnection đang dùng mật khẩu mẫu 'YOUR_POSTGRES_PASSWORD'. " +
-        "Hãy copy file 'QLCT.API/appsettings.Development.json.example' thành 'appsettings.Development.json' và điền mật khẩu PostgreSQL thật của máy bạn.");
-}
-
 // Bắt lỗi kết nối/xác thực PostgreSQL trả JSON tiếng Việt rõ ràng thay vì lỗi 500 khó hiểu
 app.Use(async (context, next) =>
 {
@@ -63,7 +54,7 @@ app.Use(async (context, next) =>
         var pgEx = ex as PostgresException ?? ex.InnerException as PostgresException;
         string msg = pgEx?.SqlState switch
         {
-            "28P01" => "Sai mật khẩu kết nối PostgreSQL! Vui lòng copy file QLCT.API/appsettings.Development.json.example thành appsettings.Development.json (hoặc sửa QLCT.API/appsettings.json) và điền mật khẩu PostgreSQL của máy bạn.",
+            "28P01" => "Sai mật khẩu kết nối PostgreSQL! Vui lòng mở file QLCT.API/appsettings.json và sửa Password=... trong DefaultConnection khớp với mật khẩu PostgreSQL trên máy bạn.",
             "3D000" => "Chưa tìm thấy cơ sở dữ liệu 'Project_QLCongTrinh_LTCSDL' trên PostgreSQL. Vui lòng tạo database và chạy script QLCongTrinh.sql.",
             _ => $"Không kết nối được tới máy chủ PostgreSQL ({pgEx?.MessageText ?? ex.Message}). Vui lòng kiểm tra dịch vụ PostgreSQL và chuỗi kết nối DefaultConnection."
         };

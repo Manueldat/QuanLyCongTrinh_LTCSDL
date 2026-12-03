@@ -56,7 +56,6 @@ PostgreSQL (11 bảng, 4 Index, CHECK/UNIQUE/FK, Trigger trg_nhat_ky_hoan_thanh,
 │   ├── QLCT.API/              # 7 REST Controllers, Swagger OpenAPI & EmailService (SMTP HTML)
 │   └── QLCT.Web/              # Web App MVC, Design System & Poster dự án 5 khối
 ├── QLCongTrinh.sql            # Script khởi tạo đầy đủ 11 bảng, 4 Index, Trigger, Function & dữ liệu mẫu
-├── setup.bat                  # Script 1-click tự tạo appsettings.Development.json với mật khẩu PostgreSQL máy bạn
 └── README.md                  # Tài liệu giới thiệu, danh sách tài khoản test & hướng dẫn chạy
 ```
 
@@ -88,35 +87,15 @@ PostgreSQL (11 bảng, 4 Index, CHECK/UNIQUE/FK, Trigger trg_nhat_ky_hoan_thanh,
 1. Mở **pgAdmin 4**, tạo database mới tên **`Project_QLCongTrinh_LTCSDL`**.
 2. Mở **Query Tool** trên database vừa tạo, dán và chạy toàn bộ nội dung file **`QLCongTrinh.sql`**.
 
-### Bước 2: Cấu hình chuỗi kết nối PostgreSQL & SMTP (bắt buộc khi tải từ GitHub)
-Vì mỗi máy có mật khẩu PostgreSQL riêng và để bảo mật trên GitHub Public, mật khẩu thật không được đẩy kèm mã nguồn (`appsettings.json` chỉ chứa giá trị mẫu `YOUR_POSTGRES_PASSWORD`).
-
-- **Cách nhanh nhất (5 giây — Khuyên dùng trên Windows):** Nhấp đúp file **`setup.bat`** ở thư mục gốc → nhập mật khẩu PostgreSQL của máy bạn → script tự tạo file `ASP.NET/QuanLyCongTrinh/QLCT.API/appsettings.Development.json` *(file này đã nằm trong `.gitignore` nên không bị đẩy lên GitHub)*.
-- **Cách thủ công:** Copy file mẫu `ASP.NET/QuanLyCongTrinh/QLCT.API/appsettings.Development.json.example` thành **`appsettings.Development.json`** rồi thay `YOUR_POSTGRES_PASSWORD` bằng mật khẩu PostgreSQL trên máy bạn:
+### Bước 2: Kiểm tra chuỗi kết nối PostgreSQL (nếu máy bạn dùng mật khẩu khác)
+Mở file **`ASP.NET/QuanLyCongTrinh/QLCT.API/appsettings.json`**, chỉnh lại `Password=...` trong `ConnectionStrings:DefaultConnection` khớp với mật khẩu tài khoản `postgres` trên máy bạn:
 
 ```json
-{
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  },
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=Project_QLCongTrinh_LTCSDL;Username=postgres;Password=MAT_KHAU_POSTGRES_CUA_BAN"
-  },
-  "EmailSettings": {
-    "SmtpHost": "smtp.gmail.com",
-    "SmtpPort": 587,
-    "EnableSsl": true,
-    "SenderName": "Hệ thống Quản lý Công trình",
-    "SenderEmail": "your-email@gmail.com",
-    "SenderPassword": "YOUR_APP_PASSWORD_16_CHARS",
-    "WebAppUrl": "http://localhost:5104"
-  }
+"ConnectionStrings": {
+  "DefaultConnection": "Host=localhost;Port=5432;Database=Project_QLCongTrinh_LTCSDL;Username=postgres;Password=MAT_KHAU_POSTGRES_CUA_BAN"
 }
 ```
-> *Mẹo:* Nếu chỉ chạy test bình thường chưa cần gửi mail thật, bạn có thể giữ nguyên mục `EmailSettings` (hệ thống vẫn tạo nhân sự/phân công thành công và ghi log vào `/Admin/LichSuEmail`). Để gửi vào Gmail thật, hãy tạo **Gmail App Password (16 ký tự)** và điền vào `SenderEmail` / `SenderPassword`.
+> *Mẹo SMTP (tùy chọn):* Nếu chỉ chạy test bình thường chưa cần gửi mail thật, bạn có thể giữ nguyên mục `EmailSettings` (hệ thống vẫn tạo nhân sự/phân công thành công và ghi log vào `/Admin/LichSuEmail`). Để gửi vào Gmail thật, hãy tạo **Gmail App Password (16 ký tự)** và điền vào `SenderEmail` / `SenderPassword` trong `appsettings.json`.
 
 ### Bước 3: Khởi chạy ứng dụng
 - **Cách 1 — Visual Studio 2022:** Mở `ASP.NET/QuanLyCongTrinh/QuanLyCongTrinh.sln` → Chuột phải Solution chọn **Configure Startup Projects...** → chọn **Multiple startup projects** đặt **Start** cho cả `QLCT.API` và `QLCT.Web` → nhấn **F5**.
