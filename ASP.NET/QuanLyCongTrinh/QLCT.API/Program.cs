@@ -12,8 +12,33 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Dòng kết nối PostgreSQL
-var defaultConn = builder.Configuration.GetConnectionString("DefaultConnection");
+// Dòng kết nối PostgreSQL (hỗ trợ cả định dạng chuẩn Host=... và URI postgresql://... của Neon/Render)
+static string ChuanHoaChuoiKetNoi(string? raw)
+{
+    if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
+    string trimmed = raw.Trim();
+    if (!trimmed.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) &&
+        !trimmed.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
+    {
+        return trimmed;
+    }
+
+    var uri = new Uri(trimmed);
+    var userInfo = uri.UserInfo.Split(':', 2);
+    var csb = new NpgsqlConnectionStringBuilder
+    {
+        Host = uri.Host,
+        Port = uri.Port > 0 ? uri.Port : 5432,
+        Database = uri.AbsolutePath.TrimStart('/'),
+        Username = Uri.UnescapeDataString(userInfo[0]),
+        Password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : string.Empty,
+        SslMode = SslMode.Require
+    };
+
+    return csb.ConnectionString;
+}
+
+var defaultConn = ChuanHoaChuoiKetNoi(builder.Configuration.GetConnectionString("DefaultConnection"));
 builder.Services.AddDbContext<ProjectQlcongTrinhLtcsdlContext>(options =>
     options.UseNpgsql(defaultConn));
 
@@ -70,13 +95,21 @@ app.Use(async (context, next) =>
 });
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+bool enableSwagger = app.Environment.IsDevelopment() ||
+    builder.Configuration.GetValue<bool>("EnableSwagger");
+if (enableSwagger)
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// Render/Docker reverse proxy đã xử lý HTTPS ở tầng ngoài
+if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RENDER")))
+{
+    app.UseHttpsRedirection();
+}
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "QLCT.API" }));
 
 app.UseAuthorization();
 

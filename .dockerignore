@@ -1,0 +1,13 @@
+.git
+.gitignore
+.vs
+**/bin
+**/obj
+**/*.user
+**/appsettings.Development.json
+*.docx
+*.pdf
+*.xlsx
+BaoCao_MinhChung
+BAO_CAO_TONG_HOP_LTCSDL.md
+BO_TEST_CASE_KIEM_THU_HE_THONG.md
