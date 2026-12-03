@@ -6,6 +6,16 @@ Hệ thống hỗ trợ đầy đủ vòng đời quản lý doanh nghiệp xây
 
 ---
 
+## Demo Trực tuyến (Live Cloud — Render + Neon PostgreSQL)
+
+- **Web App (Giao diện chính):** [https://qlct-web.onrender.com](https://qlct-web.onrender.com)
+- **RESTful API (Swagger UI):** [https://qlct-api-ljbq.onrender.com/swagger](https://qlct-api-ljbq.onrender.com/swagger)
+- **API Health Check:** [https://qlct-api-ljbq.onrender.com/health](https://qlct-api-ljbq.onrender.com/health)
+
+> *Lưu ý gói Free Render:* Nếu hệ thống không có lượt truy cập trong 15 phút, dịch vụ sẽ tạm ngủ và cần khoảng **30–45 giây** ở lần mở đầu tiên để khởi động lại (có thể mở trước link `/health` để đánh thức API).
+
+---
+
 ## 1. Tài khoản mẫu để đăng nhập & kiểm thử theo từng Role
 
 Sau khi chạy script `QLCongTrinh.sql` trên PostgreSQL, bạn có thể đăng nhập ngay trên giao diện Web (`http://localhost:5104/Account/Login`) hoặc kiểm thử trên Swagger UI (`http://localhost:5000/swagger`) với bộ tài khoản tương ứng cho đủ **5 vai trò**:
