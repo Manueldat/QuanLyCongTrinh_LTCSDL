@@ -123,7 +123,7 @@ namespace QLCT.Web.Controllers
                 ThongKe = thongKeTask.Result.DuLieu,
                 BanChiHuy = banChiHuyTask.Result.DuLieu ?? new List<PhanCongDTO>(),
                 DanhSachNhanSu = (nhanSuTask.Result.DuLieu ?? new List<NguoiDungResponseDTO>())
-                    .Where(u => u.TrangThai == "Hoạt động")
+                    .Where(u => u.TrangThai == "Hoạt động" && !SessionHelper.IsAdminOrManager(u))
                     .ToList()
             };
 

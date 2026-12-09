@@ -70,7 +70,11 @@ namespace QLCT.Web.Controllers
                 CongTrinhDangChon = ctDangChon,
                 DanhSachCongTrinh = dsCt,
                 DanhSachNhanSuHoatDong = (nsTask.Result.DuLieu ?? new List<HoSoNhanSuDTO>())
-                    .Where(ns => ns.TrangThaiTaiKhoan == "Hoạt động")
+                    .Where(ns => ns.TrangThaiTaiKhoan == "Hoạt động"
+                        && ns.MaVaiTro != 1
+                        && ns.MaVaiTro != 4
+                        && !string.Equals(ns.TenVaiTro, "Admin", StringComparison.OrdinalIgnoreCase)
+                        && !string.Equals(ns.TenVaiTro, "Manager", StringComparison.OrdinalIgnoreCase))
                     .ToList(),
                 DangThamGia = dsPhanCong.Where(x => x.TrangThai == "Đang tham gia").ToList(),
                 LichSuThuHoi = dsPhanCong.Where(x => x.TrangThai == "Đã thu hồi").ToList(),
